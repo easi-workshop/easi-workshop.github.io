@@ -1,30 +1,25 @@
----
-layout: default
----
-
+{% assign edition = site.data.edition_2026 %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 {% include head.html %}
 
 <body>
-  {% include navbar.html %}
-  {% include showcase.html %}
-  {% include about.html %}
-  {% include workshop-program.html %}
-  {% include important-dates.html %}
-  {% include submission.html %}
-  {% include program-committee.html %}
-  {% include organizers.html %}
+  {% include 2026/navbar.html %}
+  {% include 2026/showcase.html %}
+  {% include 2026/about.html %}
+  {% include 2026/workshop-program.html %}
+  {% include 2026/important-dates.html %}
+  {% include 2026/submission.html %}
+  {% include 2026/program-committee.html %}
+  {% include 2026/organizers.html %}
   <!--Footer begins here-->
   {% include footer.html %}
-</body>
 <script>
-  var navItems = document.getElementsByClassName('navbar-item');
+  var navItems = document.querySelectorAll('#navbar-menu a[href*="#"]');
   var heroes = document.getElementsByClassName('hero');
   const viewOffset = 200; 
 
   window.addEventListener("scroll", function (event) {
-    var scroll = this.scrollY;
     var position = window.pageYOffset;
 
     for (var i = 0; i < navItems.length; i++) {
@@ -36,10 +31,10 @@ layout: default
         var sectionBottom = heroes[i].offsetTop + heroes[i].offsetHeight-viewOffset;
 
         if (scroll >= sectionTop && scroll < sectionBottom) {
-          navItems[i+1].classList.add('is-active');
+          navItems[i].classList.add('is-active');
       }
     }
   });
 </script>
-
+</body>
 </html>

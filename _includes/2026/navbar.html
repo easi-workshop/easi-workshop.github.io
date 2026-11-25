@@ -4,8 +4,8 @@
         <!-- logo or branding image on left side -->
         <div class="navbar-brand">
             <a class="navbar-item"
-                href="{% if page.layout == 'default' %}{{site.url}}{{site.baseurl}}/#{% else %}{{site.url}}{{site.baseurl}}/{% endif %}">
-                <strong>{{site.head-title}}</strong>
+                href="{{ page.url | relative_url }}#">
+                <strong>{{ edition.head-title }}</strong>
             </a>
             <div class="navbar-burger" data-target="navbar-menu">
                 <span></span>
@@ -21,17 +21,17 @@
             </div> -->
             <!-- navbar items | right side -->
             <div class="navbar-end">
-                <a class="navbar-item {% if page.layout == 'default' %}is-active{% endif %}"
-                    href="{% if page.layout == 'default' %}{{site.url}}{{site.baseurl}}/#{% else %}{{site.url}}{{site.baseurl}}/{% endif %}">HOME</a>
-                <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/#about">ABOUT</a>
-                <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/#workshop-program">WORKSHOP PROGRAM</a>
-                <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/#important-dates">IMPORTANT DATES</a>
-                <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/#paper-submission">PAPER SUBMISSION</a>
-                <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/#program-committee">PROGRAM COMMITTEE</a>
-                <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/#contacts">CONTACTS</a>
+                <a class="navbar-item is-active"
+                    href="{{ page.url | relative_url }}#">HOME</a>
+                <a class="navbar-item" href="{{ page.url | relative_url }}#about">ABOUT</a>
+                <a class="navbar-item" href="{{ page.url | relative_url }}#workshop-program">WORKSHOP PROGRAM</a>
+                <a class="navbar-item" href="{{ page.url | relative_url }}#important-dates">IMPORTANT DATES</a>
+                <a class="navbar-item" href="{{ page.url | relative_url }}#paper-submission">PAPER SUBMISSION</a>
+                <a class="navbar-item" href="{{ page.url | relative_url }}#program-committee">PROGRAM COMMITTEE</a>
+                <a class="navbar-item" href="{{ page.url | relative_url }}#contacts">CONTACTS</a>
 
 
-                 <!-- UNCOMMENT FOR PAST EDITIONS include dropdown.html  -->
+                <a class="navbar-item" href="{{ '/' | relative_url }}">EASI WORKSHOP</a>
             </div>
 
         </div>

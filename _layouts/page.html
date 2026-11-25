@@ -1,13 +1,15 @@
----
-layout: default
----
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 {% include head.html %}
 
 <body>
-    {% include navbar.html %}
+    <nav class="navbar is-black" aria-label="Main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="{{ '/' | relative_url }}">{{ site.head-title }}</a>
+            </div>
+        </div>
+    </nav>
     <section class="hero is-fullheight">
         <div class="hero-body">
             <div class="container has-text-centered" id="page-section">
