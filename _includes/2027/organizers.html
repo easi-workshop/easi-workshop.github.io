@@ -1,0 +1,56 @@
+<section class="hero organizers-section has-text-centered has-background-white-ter" id="contacts">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-size-2 is-uppercase has-text-weight-bold">Organizers and Contacts</h2>
+      {% if edition.contact-email and edition.contact-email != empty %}
+      <p class="mt-5"><a href="mailto:{{ edition.contact-email | escape }}">{{ edition.contact-email | escape }}</a></p>
+      {% endif %}
+
+      {% capture organizer_cards %}
+        {% for number in (1..4) %}
+          {% assign key = 'org-name-' | append: number %}
+          {% assign name = edition[key] %}
+          {% if name and name != empty %}
+            {% assign key = 'org-image-' | append: number %}
+            {% assign image = edition[key] %}
+            {% assign key = 'org-affiliation-' | append: number %}
+            {% assign affiliation = edition[key] %}
+            {% assign key = 'org-email-' | append: number %}
+            {% assign email = edition[key] %}
+            {% assign key = 'org-website-' | append: number %}
+            {% assign website = edition[key] %}
+            <article class="organizer-card">
+              <div class="organizer-avatar" aria-hidden="true">
+                {% if image and image != empty %}
+                <img src="{{ image | relative_url }}" alt="" width="80" height="80" loading="lazy">
+                {% else %}
+                {% assign name_parts = name | split: ' ' %}
+                {{ name_parts.first | slice: 0 | upcase | escape }}{% if name_parts.size > 1 %}{{ name_parts.last | slice: 0 | upcase | escape }}{% endif %}
+                {% endif %}
+              </div>
+              <h3 class="organizer-name">
+                {% if website and website != empty %}
+                <a href="{{ website | escape }}">{{ name | escape }}</a>
+                {% else %}
+                {{ name | escape }}
+                {% endif %}
+              </h3>
+              {% if affiliation and affiliation != empty %}
+              <p class="organizer-affiliation">{{ affiliation | escape }}</p>
+              {% endif %}
+              {% if email and email != empty %}
+              <p class="organizer-email"><a href="mailto:{{ email | escape }}">{{ email | escape }}</a></p>
+              {% endif %}
+            </article>
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% assign organizer_cards = organizer_cards | strip %}
+      {% if organizer_cards != empty %}
+      <div class="organizer-grid">{{ organizer_cards }}</div>
+      {% elsif edition.contact-email == nil or edition.contact-email == empty %}
+      <p class="mt-5">Organizer and contact details will be published here.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>

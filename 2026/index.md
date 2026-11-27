@@ -1,5 +1,5 @@
 ---
-layout: edition-2026
+layout: edition
 edition: 2026
 permalink: /2026/
 ---

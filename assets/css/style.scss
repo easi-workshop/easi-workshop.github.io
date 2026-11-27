@@ -17,6 +17,25 @@
     left: auto;
 }
 
+#navbar .past-editions > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+#navbar .past-editions > summary::-webkit-details-marker {
+    display: none;
+}
+
+#navbar .past-editions[open] > .navbar-dropdown {
+    display: block;
+}
+
+@media (max-width: 1023px) {
+    #navbar .past-editions > summary {
+        padding-left: 0.75rem;
+    }
+}
+
 a.navbar-item:hover,
 .navbar-link:hover {
     background-color: rgba($color: #fff, $alpha: 0.25) !important;
@@ -81,6 +100,87 @@ a.navbar-item.is-active {
     a {
         min-width: 25vmax;
         margin: 0.5rem;
+    }
+}
+
+.organizers-section {
+    scroll-margin-top: 52px;
+
+    > .hero-body {
+        padding-block: clamp(3rem, 7vw, 6rem);
+    }
+}
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+    max-width: 72rem;
+    margin: 2rem auto 0;
+
+    @media (max-width: 1199px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 42rem;
+    }
+
+    @media (max-width: 599px) {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 24rem;
+    }
+}
+
+.organizer-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    padding: 1.5rem 1rem;
+    border: 1px solid #e2e2e2;
+    border-radius: 0.75rem;
+    background: #fff;
+    overflow-wrap: anywhere;
+
+    .organizer-avatar {
+        display: grid;
+        place-items: center;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #f8e6e6;
+        color: #962626;
+        font-size: 1.375rem;
+        font-weight: 700;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .organizer-name {
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 1.25;
+
+        a {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+        }
+    }
+
+    .organizer-affiliation {
+        color: #555;
+        font-size: 0.9rem;
+    }
+
+    .organizer-email {
+        margin-top: auto;
+        padding-top: 0.375rem;
+        font-size: 0.875rem;
     }
 }
 

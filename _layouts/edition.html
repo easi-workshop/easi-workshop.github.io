@@ -1,17 +1,18 @@
-{% assign edition = site.data.edition_2026 %}
+{% assign edition_key = page.edition | prepend: "edition_" %}
+{% assign edition = site.data[edition_key] %}
 <!DOCTYPE html>
 <html lang="en">
 {% include head.html %}
 
 <body>
-  {% include 2026/navbar.html %}
-  {% include 2026/showcase.html %}
-  {% include 2026/about.html %}
-  {% include 2026/workshop-program.html %}
-  {% include 2026/important-dates.html %}
-  {% include 2026/submission.html %}
-  {% include 2026/program-committee.html %}
-  {% include 2026/organizers.html %}
+  {% include navbar.html %}
+  {% include showcase.html %}
+  {% include {{ page.edition }}/about.html %}
+  {% include {{ page.edition }}/workshop-program.html %}
+  {% include {{ page.edition }}/important-dates.html %}
+  {% include {{ page.edition }}/submission.html %}
+  {% include {{ page.edition }}/program-committee.html %}
+  {% include {{ page.edition }}/organizers.html %}
   <!--Footer begins here-->
   {% include footer.html %}
 <script>

@@ -1,6 +1,10 @@
 <head>
     {% include meta.html %}
     <title>{% if edition %}{{ edition.head-title }}{% else %}{{ page.title | default: site.head-title }}{% endif %}</title>
+    {% assign favicon = edition.favicon-url | default: site.favicon-url %}
+    {% if favicon and favicon != empty %}
+    <link rel="icon" href="{{ favicon | relative_url }}">
+    {% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css">
 </head>

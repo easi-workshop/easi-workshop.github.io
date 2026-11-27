@@ -1,19 +1,14 @@
-<div class="navbar-item has-dropdown is-hoverable">
-    <a class="navbar-link">
-        PAST EDITIONS
-    </a>
-    <div class="navbar-dropdown has-background-black is-left">
-        {% for sitepage in site.html_pages %}
-        {% unless sitepage.url == '/' or sitepage.url == '/404'  or sitepage.url == '/blog' %}
-        <a href="{{sitepage.url | absolute_url}}"
-            class="navbar-item has-text-grey-light {% if page.url == sitepage.url | absolute_url  %}is-active{% endif %}">
-            {{sitepage.title}}
+{% assign edition_pages = site.pages | where: "layout", "edition" | where_exp: "edition_page", "edition_page.edition < page.edition" | sort: "edition" | reverse %}
+{% if edition_pages.size > 0 %}
+<details class="navbar-item has-dropdown past-editions">
+    <summary class="navbar-link has-text-white">PAST EDITIONS</summary>
+    <div class="navbar-dropdown is-right has-background-black">
+        {% for edition_page in edition_pages %}
+        <a href="{{ edition_page.url | relative_url }}"
+           class="navbar-item has-text-white">
+            EASI {{ edition_page.edition }}
         </a>
-        {% endunless %}
         {% endfor %}
-        <!-- <hr class="navbar-divider">
-    <a class="navbar-item">
-      Report an issue
-    </a> -->
     </div>
-</div>
+</details>
+{% endif %}

@@ -1,0 +1,39 @@
+head-title: EASI 2027
+title: 2nd International Workshop on Engineering Autonomous Systems Intelligence (EASI)
+description: In conjunction with
+conference: CAiSE 2027
+conference-logo: /assets/images/caise27-logo.svg
+conference-url: https://caise2027seville.org/
+venue: Seville, Spain
+# date-label: CAiSE conference dates
+dates: 7-11 June 2027
+site-image: /assets/images/sevilla.png
+heroimage: /assets/images/sevilla.png
+site-keywords: Engineering Autonomous Systems Intelligence, EASI, CAiSE
+favicon-url:
+contact-email:
+
+# Set the name to display an organizer. Other fields are optional.
+org-name-1: Sara Pettinari
+org-image-1: /assets/images/Sara.png
+org-affiliation-1: Gran Sasso Science Institute, Italy
+org-email-1: sara.pettinari@gssi.it
+org-website-1: ''
+
+org-name-2: Yannis Bertrand
+org-image-2: /assets/images/Yannis.png
+org-affiliation-2: Hasselt University, Belgium
+org-email-2: yannis.bertrand@uhasselt.be
+org-website-2: ''
+
+org-name-3: Stefanie Rinderle-Ma
+org-image-3: /assets/images/Stefanie.png
+org-affiliation-3: Technical University of Munich, Germany
+org-email-3: stefanie.rinderle-ma@tum.de
+org-website-3: ''
+
+org-name-4: Guadalupe Ortiz Bellot
+org-image-4: /assets/images/Guadalupe.png
+org-affiliation-4: University of Cadiz, Spain
+org-email-4: guadalupe.ortiz@uca.es
+org-website-4: ''
