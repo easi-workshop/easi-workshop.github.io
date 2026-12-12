@@ -4,16 +4,17 @@
 <html lang="en">
 {% include head.html %}
 
-<body>
+<body{% if page.url == '/' %} class="workshop-home"{% endif %}>
   {% include navbar.html %}
-  {% include showcase.html %}
-  {% include {{ page.edition }}/about.html %}
-  {% include {{ page.edition }}/workshop-program.html %}
-  {% include {{ page.edition }}/important-dates.html %}
-  {% include {{ page.edition }}/submission.html %}
-  {% include {{ page.edition }}/program-committee.html %}
-  {% include {{ page.edition }}/organizers.html %}
-  <!--Footer begins here-->
+  <main id="workshop-content">
+    {% include showcase.html %}
+    {% include {{ page.edition }}/about.html %}
+    {% include {{ page.edition }}/workshop-program.html %}
+    {% include {{ page.edition }}/important-dates.html %}
+    {% include {{ page.edition }}/submission.html %}
+    {% include {{ page.edition }}/program-committee.html %}
+    {% include {{ page.edition }}/organizers.html %}
+  </main>
   {% include footer.html %}
 <script>
   var navItems = document.querySelectorAll('#navbar-menu a[href*="#"]');

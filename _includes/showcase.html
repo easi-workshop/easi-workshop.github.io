@@ -10,7 +10,7 @@
         <h3 class="subtitle has-text-white-bis is-uppercase has-text-weight-medium is-marginless" style="margin: 0;">
           {{edition.description}}
         </h3>
-        <a href="{{edition.conference-url}}" target="_blank" style="margin-left: 10px;">
+        <a class="conference-logo-link" href="{{edition.conference-url}}" target="_blank" style="margin-left: 10px;">
           {% if edition.conference-logo and edition.conference-logo != empty %}
           <img src="{{ edition.conference-logo | relative_url }}" alt="{{edition.conference}}" width="100" style="height: auto; display: block;">
           {% else %}

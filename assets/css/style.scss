@@ -453,3 +453,137 @@ a.navbar-item.is-active {
         }
     }
 }
+.workshop-home {
+    color: #262329;
+
+    #navbar {
+        border-bottom: 2px solid #bf282e;
+    }
+
+    #hero {
+        position: relative;
+
+        &::before {
+            opacity: 0.38;
+            filter: none;
+            background-attachment: scroll;
+        }
+
+        .hero-body {
+            position: relative;
+            padding: 6rem 1.5rem 3rem;
+        }
+
+        .title {
+            max-width: 60rem;
+            margin-inline: auto !important;
+            font-size: clamp(1.8rem, 4.6vw, 3.35rem) !important;
+            line-height: 1.16;
+            text-wrap: balance;
+        }
+
+        .subtitle {
+            font-size: clamp(0.8rem, 1.7vw, 1.1rem);
+            letter-spacing: 0.08em;
+        }
+
+        .conference-logo-link {
+            padding: 0.4rem 0.65rem;
+            border-radius: 0.35rem;
+            background: #fff;
+        }
+
+        hr {
+            width: 3rem;
+            height: 2px;
+            margin: 1.5rem auto;
+            background: #ed7276;
+        }
+    }
+
+    main > section:not(#hero) {
+        min-height: auto;
+        scroll-margin-top: 54px;
+        border-top: 1px solid #eae5e4;
+        background: #fff !important;
+
+        &:nth-child(even) {
+            background: #f8f6f5 !important;
+        }
+
+        > .hero-body {
+            padding-block: clamp(2.75rem, 6vw, 5rem);
+        }
+
+        h2.title {
+            font-size: clamp(1.45rem, 3.5vw, 2.2rem) !important;
+            letter-spacing: 0.025em;
+
+            &::after {
+                display: block;
+                width: 2rem;
+                height: 2px;
+                margin: 0.8rem auto 0;
+                background: #bf282e;
+                content: "";
+            }
+        }
+    }
+
+    .workshop-overview {
+        max-width: 76ch;
+        margin: 1.75rem auto 2.5rem;
+        text-align: left;
+        line-height: 1.75;
+
+        p + p {
+            margin-top: 1rem;
+        }
+    }
+
+    .topics-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+    }
+
+    .topics-intro {
+        margin-top: 0.4rem;
+    }
+
+    .workshop-topics {
+        // display: grid;
+        // grid-template-columns: repeat(2, minmax(0, 1fr));
+        // gap: 0.85rem 1.75rem;
+        max-width: 62rem;
+        margin: 1.25rem auto 0;
+        padding: clamp(1.25rem, 4vw, 2.25rem);
+        border: 1px solid #eae5e4;
+        border-radius: 0.75rem;
+        background: #fff;
+        text-align: left;
+        line-height: 1.55;
+
+        li {
+            position: relative;
+            padding-left: 1rem;
+
+            & + li {
+                margin-top: 0.75rem;
+            }
+
+            &::before {
+                position: absolute;
+                top: 0.65em;
+                left: 0;
+                width: 0.4rem;
+                height: 2px;
+                background: #bf282e;
+                content: "";
+            }
+        }
+
+        // @media (max-width: 767px) {
+        //     grid-template-columns: minmax(0, 1fr);
+        // }
+    }
+}
